@@ -9,7 +9,7 @@ export type ApiUser = {
 };
 
 export const authApi = {
-  register: (input: { phone: string; username: string; password: string }) =>
+  register: (input: { phone?: string; mobile?: string; username: string; password: string }) =>
     api<{ message: string }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
   login: (input: { username: string; password: string }) =>
     api<{ token: string; user: ApiUser }>("/api/auth/login", { method: "POST", body: JSON.stringify(input) }),

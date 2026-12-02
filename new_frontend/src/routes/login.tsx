@@ -48,8 +48,15 @@ function LoginPage() {
   }
 
   function startRegistration() {
-    if (!username.trim() || !password) {
+    const trimmedUsername = username.trim();
+    const trimmedPassword = password.trim();
+
+    if (!trimmedUsername || !trimmedPassword) {
       toast.error(t("login.errEnterUserPass"));
+      return;
+    }
+    if (trimmedPassword.length < 8) {
+      toast.error("Password must be at least 8 characters");
       return;
     }
     if (!/^[6-9]\d{9}$/.test(mobile)) {

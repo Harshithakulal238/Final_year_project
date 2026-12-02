@@ -191,15 +191,17 @@ function DashboardPage() {
                             recommendation.schemeName,
                           )}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          {recommendation.explanation
-                            .find((line) => line.startsWith("Why are you eligible?"))
-                            ?.replace("Why are you eligible?", "")
-                            .trim()
-                            .split("; ")
-                            .map((reason) => getLocalizedEligibilityReason(reason, t))
-                            .join("; ")}
-                        </p>
+                        {recommendation.eligibilityStatus === "eligible" && (
+                          <p className="mt-1 text-xs text-slate-600">
+                            {recommendation.explanation
+                              .find((line) => line.startsWith("Why are you eligible?"))
+                              ?.replace("Why are you eligible?", "")
+                              .trim()
+                              .split("; ")
+                              .map((reason) => getLocalizedEligibilityReason(reason, t))
+                              .join("; ")}
+                          </p>
+                        )}
                         <p className="mt-1 text-xs text-slate-600">
                           {t("results.verifiedMatchedFields")}{" "}
                           {recommendation.matchedRules

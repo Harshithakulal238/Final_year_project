@@ -46,7 +46,8 @@ export async function loginUser(username: string, password: string): Promise<Pro
 }
 
 export async function createAccount(username: string, password: string, phone: string) {
-  await authApi.register({ username, password, phone });
+  const normalizedPhone = phone.trim();
+  await authApi.register({ username, password, phone: normalizedPhone, mobile: normalizedPhone });
   return loginUser(username, password);
 }
 

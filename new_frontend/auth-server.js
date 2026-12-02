@@ -185,9 +185,12 @@ app.use(cors({
 app.use(express.json({ limit: '16kb' }));
 
 app.post('/api/auth/register', authRateLimit, async (req, res) => {
-  const { phone, username, password } = req.body;
-  if (typeof phone !== 'string' || typeof username !== 'string' || typeof password !== 'string'
-    || !phone.trim() || !username.trim() || password.length < 8 || password.length > 128) {
+  const rawPhone = typeof req.body?.phone === 'string' ? req.body.phone : req.body?.mobile;
+  const username = req.body?.username;
+  const password = req.body?.password;
+  const phone = typeof rawPhone === 'string' ? rawPhone.trim() : '';
+
+  if (typeof username !== 'string' || typeof password !== 'string' || !phone || !username.trim() || password.length < 8 || password.length > 128) {
     return res.status(400).json({ message: 'Phone, username and password are required' });
   }
 

@@ -66,22 +66,10 @@ function ResultsPage() {
                   recommendation.schemeName,
                 )}
               </h2>
-              <Badge
-                className={recommendation.eligibilityStatus === "needs_more_information"
-                  ? "mt-2 border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-50"
-                  : "mt-2 bg-teal-50 text-teal-800 hover:bg-teal-50"}
-              >
-                {recommendation.eligibilityStatus === "needs_more_information"
-                  ? t("results.statusNeedsMoreInformation")
-                  : t("results.statusEligible")}
-              </Badge>
-              {recommendation.needsMoreInformation.length > 0 && (
-                <p className="mt-3 text-sm text-amber-900">
-                  <span className="font-semibold">{t("results.needsMoreInformationFields")} </span>
-                  {recommendation.needsMoreInformation
-                    .map((rule) => getLocalizedRuleName(rule, t))
-                    .join(", ")}
-                </p>
+              {recommendation.eligibilityStatus === "eligible" && (
+                <Badge className="mt-2 bg-teal-50 text-teal-800 hover:bg-teal-50">
+                  {t("results.statusEligible")}
+                </Badge>
               )}
               <p className="mt-4 text-sm font-semibold text-slate-800">
                 {t("results.verifiedMatchedFields")}
@@ -99,12 +87,14 @@ function ResultsPage() {
                     </Badge>
                   ))}
               </div>
-              <p className="mt-4 text-sm leading-6 text-slate-600">
-                <span className="font-semibold text-slate-800">
-                  {t("results.whyRecommended")}{" "}
-                </span>
-                {whyRecommended(recommendation.explanation, t)}
-              </p>
+              {recommendation.eligibilityStatus === "eligible" && (
+                <p className="mt-4 text-sm leading-6 text-slate-600">
+                  <span className="font-semibold text-slate-800">
+                    {t("results.whyRecommended")}{" "}
+                  </span>
+                  {whyRecommended(recommendation.explanation, t)}
+                </p>
+              )}
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 <span className="font-semibold text-slate-800">About this scheme: </span>
                 {getLocalizedSchemeText(
@@ -129,9 +119,6 @@ function whyRecommended(
   explanation: string[],
   t: (key: import("@/lib/i18n").TranslationKey, vars?: Record<string, string | number>) => string,
 ) {
-  if (explanation.some((line) => line.startsWith("Why more information is needed?"))) {
-    return t("results.moreInformationReason");
-  }
   const reason = explanation.find((line) => line.startsWith("Why are you eligible?"));
   if (!reason) return "Your verified profile matches this scheme.";
   return reason

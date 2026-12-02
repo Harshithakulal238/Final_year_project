@@ -372,7 +372,7 @@ function sortRecommendations(list) {
 
 async function getSchemeCollection(db) {
 
-  const candidates = ['Schemes', 'Scheme', 'schemes', 'scheme'];
+  const candidates = ['Schemes', 'schemes'];
 
  
 
